@@ -63,6 +63,21 @@
     if (path === "/faculty/get-preferences") return json({ theoryPreferences: [], labPreferences: [] });
     if (path === "/faculty/get-time-preferences") return json({ success: true, data: {} });
     if (path === "/faculty/allocations" || path === "/faculty/my-allocations") return json({ success: true, allocations: [] });
+    if (path === "/faculty/my-timetable") {
+      return json({
+        success: true,
+        timetable: {
+          Monday: {},
+          Tuesday: {},
+          Wednesday: {},
+          Thursday: {},
+          Friday: {}
+        }
+      });
+    }
+    if (path === "/admin/timeslots") {
+      return json({ success: true, timeSlots: ["09:00 AM - 10:00 AM", "10:00 AM - 11:00 AM", "11:00 AM - 12:00 PM", "01:00 PM - 02:00 PM", "02:00 PM - 03:00 PM"] });
+    }
     if (path === "/faculty/absences") return json({ success: true, absences: [] });
     if (path === "/api/admin/absences") return json({ success: true, absences: [] });
     if (path === "/api/admin/faculty-availability" || path === "/available-faculty") return json({ success: true, faculty: [] });
