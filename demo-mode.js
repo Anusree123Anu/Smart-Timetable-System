@@ -17,6 +17,25 @@
     });
   }
 
+  function refreshInternalPageLinks() {
+    document.querySelectorAll("a[href]").forEach(anchor => {
+      const href = anchor.getAttribute("href");
+      if (!href || href.startsWith("#")) return;
+
+      const target = new URL(href, location.href);
+      if (target.origin !== location.origin || !/\.html$/i.test(target.pathname)) return;
+
+      target.searchParams.set("demo", "20261228");
+      anchor.href = target.href;
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", refreshInternalPageLinks);
+  } else {
+    refreshInternalPageLinks();
+  }
+
   window.fetch = async function (input, init = {}) {
     const url = typeof input === "string" ? input : input.url;
     const path = url.startsWith("http") ? new URL(url).pathname : url.split("?")[0];
