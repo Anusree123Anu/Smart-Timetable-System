@@ -33,12 +33,23 @@
     if (path === "/api/preference-deadline" || path === "/admin/deadline-status") {
       return json({ deadline: null, locked: false, success: true, status: "open" });
     }
-    if (path === "/admin/all-preferences" || path === "/admin/sorted-preferences") return json([]);
-    if (path === "/admin/pending-faculty") return json([]);
+    if (path === "/admin/all-preferences") return json([]);
+    if (path === "/admin/sorted-preferences") {
+      return json({
+        success: true,
+        submitted: [],
+        notSubmitted: [
+          { username: "demo.faculty", name: "Demo Faculty", designation: "Assistant Professor", experience: 5 }
+        ]
+      });
+    }
+    if (path === "/admin/pending-faculty") return json({ faculty: [] });
     if (path === "/admin/approved-faculty") {
-      return json([
-        { _id: "demo-faculty-1", name: "Demo Faculty", username: "demo.faculty", role: "Assistant Professor", department: "IT", experience: 5, approved: true }
-      ]);
+      return json({
+        faculty: [
+          { _id: "demo-faculty-1", name: "Demo Faculty", username: "demo.faculty", role: "Assistant Professor", department: "IT", experience: 5, approved: true }
+        ]
+      });
     }
     if (path === "/admin/faculty-preferences") return json({ faculty: [] });
     if (path === "/admin/get-timeline") return json({ success: true, rules: {} });
@@ -52,7 +63,8 @@
       return json({ success: true, subjects, facultyCounts: {}, workloadConfig: {} });
     }
     if (path === "/api/rooms") return json({ success: true, rooms: [{ name: "Room 101" }, { name: "Room 102" }] });
-    if (path === "/api/timetable-drafts" || path === "/api/timetable/versions") return json([]);
+    if (path === "/api/timetable-drafts") return json({ success: true, drafts: [] });
+    if (path === "/api/timetable/versions") return json({ success: true, versions: [] });
     if (path === "/api/admin/timetable-timeslots") return json({ success: true, timeslots: [] });
     if (path === "/api/schema-constraints") return json({ success: true, constraints: {} });
     if (path === "/admin/workload-config-with-constraints") return json({ success: true, config: {}, constraints: {} });
@@ -80,10 +92,16 @@
     }
     if (path === "/faculty/absences") return json({ success: true, absences: [] });
     if (path === "/api/admin/absences") return json({ success: true, absences: [] });
-    if (path === "/api/admin/faculty-availability" || path === "/available-faculty") return json({ success: true, faculty: [] });
+    if (path === "/substitution-history") return json({ success: true, data: [] });
+    if (path === "/api/admin/faculty-availability") return json({ success: true, freeFaculties: [] });
+    if (path === "/available-faculty") return json({ success: true, faculty: [] });
     if (path === "/api/student/get-timetable") return json({ success: true, timetable: [], slots: [] });
     if (path === "/api/manual-entries") return json([]);
     if (path === "/api/timetable-drafts/current-draft" || path === "/api/timetable/current-draft") return json({ success: true, draft: null });
+    if (path === "/admin/check-student-file") return json({ exists: false, files: [] });
+    if (path === "/api/timetable/validate") return json({ success: true, conflicts: [] });
+    if (path === "/api/allocations") return json({ success: true, allocations: [] });
+    if (path === "/get-free-faculty") return json({ success: true, faculty: [] });
 
     if (path === "/faculty/login") {
       const body = init.body ? JSON.parse(init.body) : {};
